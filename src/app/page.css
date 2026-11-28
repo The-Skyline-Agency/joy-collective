@@ -1,4 +1,4 @@
-/* The holding page: Adriana's letter, three photos of her, the sign-up and two links.
+/* The holding page: Adriana's letter, two photos of her, the sign-up and two links.
    Neutrals only: warm ivory page, greige accent, black text. Sizes in rem. */
 
 body { background: #eeebe2; color: #000; font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -22,7 +22,7 @@ body { background: #eeebe2; color: #000; font-family: var(--font-poppins), -appl
 .jc__stack img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover;
   opacity: 0; scale: 1.04; filter: blur(4px);
   transition: opacity 700ms var(--ease-in-out), filter 700ms var(--ease-in-out), scale 1100ms var(--ease-out); }
-.jc__stack[data-active="0"] img[data-i="0"], .jc__stack[data-active="1"] img[data-i="1"], .jc__stack[data-active="2"] img[data-i="2"] { opacity: 1; scale: 1; filter: none; }
+.jc__stack[data-active="0"] img[data-i="0"], .jc__stack[data-active="1"] img[data-i="1"] { opacity: 1; scale: 1; filter: none; }
 
 .jc__body { max-width: 36rem; display: flex; flex-direction: column; gap: 1.5rem; }
 .jc__part { display: flex; flex-direction: column; gap: 1.5rem; }

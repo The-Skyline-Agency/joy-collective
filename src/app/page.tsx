@@ -11,16 +11,14 @@ export const viewport: Viewport = { themeColor: "#eeebe2", colorScheme: "light" 
 
 // One photo per part of the letter. `pos` is the crop inside the 4:5 frame.
 const photos = [
-  { src: "/media/adriana-silk.jpg", w: 1467, h: 2200, pos: "50% 15%", alt: "Adriana Cox in a white silk blouse, leaning against a pale wall" },
-  { src: "/media/adriana-bench.jpg", w: 1467, h: 2200, pos: "50% 20%", alt: "Adriana laughing on a wooden bench in a white silk blouse" },
-  { src: "/media/adriana-wall.jpg", w: 2400, h: 1600, pos: "38% 30%", alt: "Adriana Cox in a white shirt against a concrete wall" },
+  { src: "/media/adriana-hillside.jpg", w: 1334, h: 2000, pos: "50% 30%", alt: "Adriana Cox seen from behind, looking out over a hillside, in black and white" },
+  { src: "/media/adriana-arms.jpg", w: 1329, h: 2000, pos: "50% 30%", alt: "Adriana Cox looking over her raised arm toward the camera, in black and white" },
 ];
 
-// Paragraph indexes for each part: her story, why she started it, the invitation.
+// Paragraph indexes for each part: her story, then the invitation.
 const parts = [
-  [0, 1],
-  [2, 3, 4],
-  [5],
+  [0, 1, 2],
+  [3, 4, 5],
 ];
 
 const P = ({ i }: { i: number }) => (
@@ -70,7 +68,7 @@ export default function Page() {
               {paras.map((i) => (
                 <P key={i} i={i} />
               ))}
-              {s === 2 && (
+              {s === parts.length - 1 && (
                 <>
                   <p className="jc__closing">{letter.closing}</p>
                   <p className="jc__sign">
