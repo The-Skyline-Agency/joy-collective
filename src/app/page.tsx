@@ -11,8 +11,8 @@ export const viewport: Viewport = { themeColor: "#eeebe2", colorScheme: "light" 
 
 // One photo per part of the letter. `pos` is the crop inside the 4:5 frame.
 const photos = [
-  { src: "/media/adriana-hillside.jpg", w: 1334, h: 2000, pos: "50% 30%", alt: "Adriana Cox seen from behind, looking out over a hillside, in black and white" },
-  { src: "/media/adriana-arms.jpg", w: 1329, h: 2000, pos: "50% 30%", alt: "Adriana Cox looking over her raised arm toward the camera, in black and white" },
+  { src: "/media/adriana-standing.webp", w: 933, h: 1400, pos: "50% 15%", alt: "Adriana Cox in a white silk blouse and jeans, leaning against a pale wall" },
+  { src: "/media/adriana-bench.jpg", w: 1334, h: 2000, pos: "50% 20%", alt: "Adriana laughing on a wooden bench in a white silk blouse and jeans" },
 ];
 
 // Paragraph indexes for each part: her story, then the invitation.
