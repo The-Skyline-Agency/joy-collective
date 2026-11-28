@@ -1,0 +1,90 @@
+/* The holding page: Adriana's letter, three photos of her, the sign-up and two links.
+   Neutrals only: warm ivory page, greige accent, black text. Sizes in rem. */
+
+body { background: #eeebe2; color: #000; font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+::selection { background: #d5cdbf; color: #000; }
+
+.jc { --muted: #4f4a43; --accent: #5a534a; --greige: #7d756a; --line: #1514121a;
+  --serif: var(--font-serif), "Times New Roman", Times, serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  max-width: 72rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+
+.jc__title { display: flex; justify-content: center; margin: 0 0 4rem; }
+.jc__title img { width: min(22rem, 80vw); height: auto; }
+
+.jc__letter { display: grid; grid-template-columns: 26rem 1fr; gap: 5rem; align-items: start; }
+
+/* Pinned portrait: three photos stacked in one cell, the active one cross-fades in.
+   A touch of blur while they overlap reads as one photo turning into the next, not two swapping. */
+.jc__stack { position: sticky; top: 2rem; display: grid; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1.25rem; background: #d5cdbf; }
+.jc__stack::after { content: ""; grid-area: 1 / 1; z-index: 1; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06); pointer-events: none; }
+.jc__stack img { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; scale: 1.04; filter: blur(4px);
+  transition: opacity 700ms var(--ease-in-out), filter 700ms var(--ease-in-out), scale 1100ms var(--ease-out); }
+.jc__stack[data-active="0"] img[data-i="0"], .jc__stack[data-active="1"] img[data-i="1"], .jc__stack[data-active="2"] img[data-i="2"] { opacity: 1; scale: 1; filter: none; }
+
+.jc__body { max-width: 36rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.jc__part { display: flex; flex-direction: column; gap: 1.5rem; }
+.jc__inline { display: none; }
+.jc__label { font-family: var(--font-gm), ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; font-weight: 400; line-height: 1.4; letter-spacing: 0.06rem; text-transform: uppercase; color: var(--accent); }
+.jc__greeting, .jc__closing { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015rem; line-height: 1.05; font-kerning: none; text-wrap: balance; }
+.jc__greeting { font-size: 3rem; margin-bottom: 0.5rem; }
+.jc__closing { font-size: 2.25rem; margin-top: 0.5rem; }
+.jc__p { font-size: 1.0625rem; line-height: 1.7; letter-spacing: -0.01rem; text-wrap: pretty; }
+.jc__p strong { font-weight: 500; }
+.jc__sign { display: flex; flex-direction: column; gap: 0.15rem; color: var(--muted); }
+.jc__name { margin-top: 0.35rem; font-size: 1.375rem; font-weight: 500; letter-spacing: -0.03rem; color: #000; }
+
+.jc__stay { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; margin-top: 6rem; padding-top: 4rem; border-top: 1px solid var(--line); text-align: center; }
+.jc__follow { margin-top: 2rem; color: var(--muted); }
+.jc__links { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+.jc__links a { display: inline-block; font-size: 1.125rem; font-weight: 500; text-decoration: underline; text-decoration-color: var(--greige); text-underline-offset: 0.3rem; text-decoration-thickness: 1px;
+  transition: color 200ms ease, text-decoration-color 200ms ease, scale 160ms var(--ease-out); }
+.jc__links a:active { scale: 0.97; }
+.jc a:focus-visible { outline: 2px solid var(--greige); outline-offset: 0.25rem; border-radius: 0.25rem; }
+
+/* Sign-up button: presses down a little, label swaps through a short blur. */
+.jc-btn { background: var(--greige); transition: background-color 200ms ease, scale 160ms var(--ease-out); }
+.jc-btn:active:not(:disabled) { scale: 0.97; }
+.ef-swap { display: inline-block; transition: opacity 240ms var(--ease-out), translate 240ms var(--ease-out), filter 240ms var(--ease-out); }
+@starting-style { .ef-swap { opacity: 0; translate: 0 6px; filter: blur(2px); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .jc-btn:hover:not(:disabled) { background: var(--accent); }
+  .jc__links a:hover { color: var(--accent); text-decoration-color: currentColor; }
+}
+
+/* First paint: the masthead and the start of the letter settle in once, in a short uneven cascade. */
+@keyframes jc-in { from { opacity: 0; translate: 0 0.75rem; } }
+.jc__title, .jc__stack, .jc__part[data-seg="0"] > * { animation: jc-in 800ms var(--ease-out) both; }
+.jc__stack { animation-delay: 80ms; }
+.jc__part[data-seg="0"] > :nth-child(1) { animation-delay: 140ms; }
+.jc__part[data-seg="0"] > :nth-child(2) { animation-delay: 190ms; }
+.jc__part[data-seg="0"] > :nth-child(n + 3) { animation-delay: 260ms; }
+
+@media (width <= 767px) {
+  .jc { padding: 2rem 1.25rem 4rem; }
+  .jc__title { margin-bottom: 2.5rem; }
+  .jc__letter { grid-template-columns: 1fr; gap: 2.5rem; }
+  /* Phones: the frame is not pinned and only shows the first photo; the others are inline. */
+  .jc__stack { position: relative; top: 0; }
+  .jc__stack img:not([data-i="0"]) { display: none; }
+  .jc__stack img[data-i="0"] { opacity: 1; scale: 1; filter: none; transition: none; }
+  .jc__inline { display: block; margin: 1rem 0 0.5rem; overflow: hidden; border-radius: 1rem; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06); }
+  .jc__inline img { display: block; width: 100%; height: auto; }
+  .jc__greeting { font-size: 2.25rem; }
+  .jc__closing { font-size: 1.875rem; }
+  .jc__p { font-size: 1rem; }
+  .jc__stay { margin-top: 4rem; padding-top: 3rem; }
+}
+
+/* Reduced motion: keep the fades, drop the movement, scale and blur. */
+@media (prefers-reduced-motion: reduce) {
+  @keyframes jc-fade { from { opacity: 0; } }
+  .jc__title, .jc__stack, .jc__part[data-seg="0"] > * { animation-name: jc-fade; animation-duration: 400ms; }
+  .jc__stack img { scale: 1; filter: none; transition: opacity 400ms ease; }
+  .ef-swap { transition: opacity 200ms ease; }
+  @starting-style { .ef-swap { translate: 0 0; filter: none; } }
+  .jc-btn:active:not(:disabled), .jc__links a:active { scale: 1; }
+}
