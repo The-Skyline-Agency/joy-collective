@@ -101,7 +101,8 @@ h1{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(56px,7vw,112
 .follow-t{margin:0 0 14px;font-size:15px;line-height:1.5;color:var(--soft)}
 .follow .links a{height:48px;font-size:15px;padding:0 20px 0 16px}
 .follow .links svg{width:20px;height:20px}
-.follow .links .arr{width:13px;height:13px}
+.follow .links a{background:var(--ink);border-color:var(--ink);color:var(--bg);padding:0 22px 0 18px;transition:opacity .3s}
+.follow .links a:hover{opacity:.85}
 
 .site-foot{background:#141210;color:#EEE9DD;padding:clamp(56px,8vw,96px) var(--gut) 28px}
 .fin{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;padding-bottom:clamp(40px,6vw,64px);border-bottom:1px solid rgba(238,233,221,.14)}
@@ -127,6 +128,8 @@ h1{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(56px,7vw,112
   .content{padding:40px var(--gut) 48px;max-width:none}
   .logo-h svg{width:100%}
   .letter .lead{font-size:clamp(32px,9vw,40px);line-height:1.2}
+  .follow .links{flex-wrap:nowrap}
+  .follow .links a{flex:1 1 0;justify-content:center;padding:0 12px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
@@ -149,8 +152,8 @@ h1{margin:0;font-family:var(--head);font-weight:400;font-size:clamp(56px,7vw,112
       <div class="follow in" style="--d:.45s">
         <p class="follow-t" id="follow-top">To follow recent topics, conversations and events:</p>
         <nav class="links" aria-labelledby="follow-top">
-          <a href="https://substack.com/@withadrianacox" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h14v2.2H5zM5 8.2h14v2.2H5zM5 12.4h14V20l-7-3.9L5 20z"/></svg>Substack<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-          <a href="https://www.instagram.com/p/DfuyHQWNEi-/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>Instagram<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <a href="https://substack.com/@withadrianacox" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h14v2.2H5zM5 8.2h14v2.2H5zM5 12.4h14V20l-7-3.9L5 20z"/></svg>Substack</a>
+          <a href="https://www.instagram.com/p/DfuyHQWNEi-/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a>
         </nav>
       </div>
       <p class="lead in" style="--d:.55s">Welcome to The Joy Collective.<br>I’m so glad you’re here.</p>
