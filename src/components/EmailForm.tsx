@@ -29,7 +29,7 @@ export default function EmailForm() {
           enterKeyHint="send"
           required
           disabled={done}
-          placeholder="Your email"
+          placeholder="Your email address"
           // 16px: iOS zooms the page on focus for anything smaller.
           className="min-w-0 flex-1 bg-transparent py-2 text-base text-black outline-none placeholder:text-[#4f4a43]"
         />
@@ -42,10 +42,10 @@ export default function EmailForm() {
           {/* Both labels share one grid cell, so the button keeps the wider width and the field doesn't jump. */}
           <span className="grid">
             <span className="invisible [grid-area:1/1]" aria-hidden>
-              Sign up
+              Subscribe
             </span>
             <span key={String(done)} className={`[grid-area:1/1] ${done ? "ef-swap" : ""}`}>
-              {done ? "Thank you" : "Sign up"}
+              {done ? "Thank you" : "Subscribe"}
             </span>
           </span>
         </button>

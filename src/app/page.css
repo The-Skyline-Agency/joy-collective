@@ -1,19 +1,20 @@
-/* The holding page: Adriana's letter, two photos of her, the sign-up and two links.
+/* The holding page: Adriana's letter, two photos of her, the sign-up and a footer with two links.
    Neutrals only: warm ivory page, greige accent, black text. Sizes in rem. */
 
 body { background: #eeebe2; color: #000; font-family: var(--font-poppins), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 ::selection { background: #d5cdbf; color: #000; }
 
-.jc { --muted: #4f4a43; --accent: #5a534a; --greige: #7d756a; --line: #1514121a;
+:root { --muted: #4f4a43; --accent: #5a534a; --greige: #7d756a; --line: #1514121a;
   --serif: var(--font-serif), "Times New Roman", Times, serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  max-width: 72rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); }
+
+.jc { max-width: 72rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
 
 .jc__title { display: flex; justify-content: center; margin: 0 0 4rem; }
 .jc__title img { width: min(22rem, 80vw); height: auto; }
 
-.jc__letter { display: grid; grid-template-columns: 26rem 1fr; gap: 5rem; align-items: start; }
+.jc__letter { display: grid; grid-template-columns: 26rem minmax(0, 1fr); gap: 5rem; align-items: start; }
 
 /* Pinned portrait: three photos stacked in one cell, the active one cross-fades in.
    A touch of blur while they overlap reads as one photo turning into the next, not two swapping. */
@@ -33,16 +34,30 @@ body { background: #eeebe2; color: #000; font-family: var(--font-poppins), -appl
 .jc__closing { font-size: 2.25rem; margin-top: 0.5rem; }
 .jc__p { font-size: 1.0625rem; line-height: 1.7; letter-spacing: -0.01rem; text-wrap: pretty; }
 .jc__p strong { font-weight: 500; }
-.jc__sign { display: flex; flex-direction: column; gap: 0.15rem; color: var(--muted); }
-.jc__name { margin-top: 0.35rem; font-size: 1.375rem; font-weight: 500; letter-spacing: -0.03rem; color: #000; }
+.jc__sign { margin-top: 0.5rem; }
+.jc__sig { font-family: var(--font-script), cursive; font-size: 4.5rem; line-height: 1; color: #000;
+  margin: 0.75rem 0 0 0.375rem; transform: rotate(-4deg); transform-origin: 0 60%; }
+.jc__role { margin-top: 0.25rem; font-size: 0.875rem; letter-spacing: 0.02em; color: var(--muted); }
 
-.jc__stay { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; margin-top: 6rem; padding-top: 4rem; border-top: 1px solid var(--line); text-align: center; }
-.jc__follow { margin-top: 2rem; color: var(--muted); }
-.jc__links { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
-.jc__links a { display: inline-block; font-size: 1.125rem; font-weight: 500; text-decoration: underline; text-decoration-color: var(--greige); text-underline-offset: 0.3rem; text-decoration-thickness: 1px;
-  transition: color 200ms ease, text-decoration-color 200ms ease, scale 160ms var(--ease-out); }
-.jc__links a:active { scale: 0.97; }
-.jc a:focus-visible { outline: 2px solid var(--greige); outline-offset: 0.25rem; border-radius: 0.25rem; }
+/* Sign-up: under the letter, in the same column. */
+.jc__stay { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 3.5rem; padding-top: 3rem; border-top: 1px solid var(--line); }
+.jc__stay-title { font-family: var(--serif); font-size: 2.25rem; font-weight: 400; line-height: 1.05; letter-spacing: -0.015rem; font-kerning: none; }
+.jc__stay-sub { margin-bottom: 1rem; color: var(--muted); }
+
+/* Footer: logo, the follow line and the two buttons, then the copyright. */
+.jc-foot { margin-top: 2rem; border-top: 1px solid var(--line); }
+.jc-foot__in { max-width: 72rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2.5rem; }
+.jc-foot__logo { width: min(16rem, 70vw); height: auto; }
+.jc-foot__follow { display: flex; flex-direction: column; gap: 0.875rem; }
+.jc-foot__follow p { font-size: 0.9375rem; color: var(--muted); }
+.jc-foot__links { display: flex; gap: 0.75rem; }
+.jc-foot__links a { display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; height: 3rem; padding: 0 1.375rem 0 1.125rem;
+  border-radius: 999px; border: 1px solid var(--greige); font-size: 0.9375rem; font-weight: 500; color: #000; text-decoration: none;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, scale 160ms var(--ease-out); }
+.jc-foot__links svg { width: 1.25rem; height: 1.25rem; }
+.jc-foot__links a:active { scale: 0.97; }
+.jc-foot__copy { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1.5rem 2.5rem; border-top: 1px solid var(--line); font-size: 0.8125rem; color: var(--muted); }
+.jc a:focus-visible, .jc-foot a:focus-visible { outline: 2px solid var(--greige); outline-offset: 0.25rem; border-radius: 0.25rem; }
 
 /* Sign-up button: presses down a little, label swaps through a short blur. */
 .jc-btn { background: var(--greige); transition: background-color 200ms ease, scale 160ms var(--ease-out); }
@@ -52,7 +67,7 @@ body { background: #eeebe2; color: #000; font-family: var(--font-poppins), -appl
 
 @media (hover: hover) and (pointer: fine) {
   .jc-btn:hover:not(:disabled) { background: var(--accent); }
-  .jc__links a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  .jc-foot__links a:hover { background: var(--greige); border-color: var(--greige); color: #fff; }
 }
 
 /* First paint: the masthead and the start of the letter settle in once, in a short uneven cascade. */
@@ -66,7 +81,7 @@ body { background: #eeebe2; color: #000; font-family: var(--font-poppins), -appl
 @media (width <= 767px) {
   .jc { padding: 2rem 1.25rem 4rem; }
   .jc__title { margin-bottom: 2.5rem; }
-  .jc__letter { grid-template-columns: 1fr; gap: 2.5rem; }
+  .jc__letter { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   /* Phones: the frame is not pinned and only shows the first photo; the others are inline. */
   .jc__stack { position: relative; top: 0; }
   .jc__stack img:not([data-i="0"]) { display: none; }
@@ -76,7 +91,12 @@ body { background: #eeebe2; color: #000; font-family: var(--font-poppins), -appl
   .jc__greeting { font-size: 2.25rem; }
   .jc__closing { font-size: 1.875rem; }
   .jc__p { font-size: 1rem; }
-  .jc__stay { margin-top: 4rem; padding-top: 3rem; }
+  .jc__sig { font-size: 3.75rem; }
+  .jc__stay { margin-top: 2.5rem; padding-top: 2.5rem; }
+  .jc__stay-title { font-size: 1.875rem; }
+  .jc-foot__in { padding: 3rem 1.25rem 2.5rem; gap: 2rem; }
+  .jc-foot__copy { margin: 0 1.25rem; padding: 1.25rem 0 2rem; }
+  .jc-foot__links a { flex: 1 1 0; }
 }
 
 /* Reduced motion: keep the fades, drop the movement, scale and blur. */
@@ -86,5 +106,5 @@ body { background: #eeebe2; color: #000; font-family: var(--font-poppins), -appl
   .jc__stack img { scale: 1; filter: none; transition: opacity 400ms ease; }
   .ef-swap { transition: opacity 200ms ease; }
   @starting-style { .ef-swap { translate: 0 0; filter: none; } }
-  .jc-btn:active:not(:disabled), .jc__links a:active { scale: 1; }
+  .jc-btn:active:not(:disabled), .jc-foot__links a:active { scale: 1; }
 }
