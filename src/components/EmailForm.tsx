@@ -2,7 +2,8 @@
 
 import { useId, useState } from "react";
 
-// No backend yet: submitting only shows the thank-you. Wire the real list provider before launch.
+// No backend yet: submitting clears the field and shows the thank-you. Wire the real list provider before launch:
+// send the email to it before the reset below.
 export default function EmailForm() {
   const id = useId();
   const [done, setDone] = useState(false);
@@ -11,6 +12,7 @@ export default function EmailForm() {
     <form
       onSubmit={(e) => {
         e.preventDefault();
+        e.currentTarget.reset();
         setDone(true);
       }}
       className="w-full max-w-md"
@@ -28,7 +30,8 @@ export default function EmailForm() {
           spellCheck={false}
           enterKeyHint="send"
           required
-          disabled={done}
+          // Typing a new address brings the Subscribe button back.
+          onChange={() => done && setDone(false)}
           placeholder="Your email address"
           // 16px: iOS zooms the page on focus for anything smaller.
           className="min-w-0 flex-1 bg-transparent py-2 text-base text-black outline-none placeholder:text-[#4f4a43]"
